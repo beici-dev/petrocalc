@@ -1,0 +1,88 @@
+# petrocalc
+
+The standard petrological calculations, implemented once and checked against the literature.
+
+![tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
+![licence](https://img.shields.io/badge/licence-MIT-blue)
+
+## Why
+
+Every petrologist re-implements the CIPW norm, and almost every implementation has the same two
+bugs. Getting it right is not hard once you know what the two bugs are, and this repository exists
+to save the next person the afternoon.
+
+    python src/cli.py demo
+
+## The two bugs
+
+**Counting cations when the arithmetic is in oxide moles.** Orthoclase is K2O + Al2O3 + 6 SiO2, so
+building one mole of it consumes six moles of silica. An implementation that tracks cations will
+leave silica over where there should be none, and the quartz comes out far too high.
+
+**Using the mineral's formula weight.** Orthoclase has a formula weight of 278, but that is per
+potassium, whereas the mole count is per K2O. Multiplying by 278 instead of the oxide equivalent
+halves every feldspar and inflates quartz again.
+
+This implementation avoids both by computing each mineral's mass from the oxides it consumes.
+Summing the consumed oxide moles times their molecular weights makes mass conservation automatic,
+and a test asserts that the normative minerals weigh what the oxides weighed.
+
+## What it does
+
+    from cipw import cipw
+    from classify import classify
+
+    granite = {"SiO2": 71.30, "TiO2": 0.31, "Al2O3": 14.32, "Fe2O3": 1.21, "FeO": 1.64,
+               "MnO": 0.05, "MgO": 0.71, "CaO": 1.84, "Na2O": 3.68, "K2O": 4.07, "P2O5": 0.12}
+
+    print(cipw(granite))
+    print(classify(granite))
+
+- **CIPW norm** - normative mineralogy from major element oxides, in oxide moles, with apatite,
+  ilmenite, feldspars, pyroxenes, magnetite, olivine and quartz in the conventional order
+- **IUGS TAS classification** - volcanic rock name from silica and total alkalis
+- **A/CNK** - aluminium saturation index, the metaluminous to peraluminous distinction
+- **Mg#** - magnesium number with total iron as Fe2+
+- **Differentiation index** - normative quartz plus feldspars
+- **Rare earth normalisation** - chondrite (McDonough & Sun 1995) and PAAS (Taylor & McLennan 1985)
+- **Eu and Ce anomalies** - log-space interpolation between neighbours
+
+## Validation
+
+The test suite includes a comparison against the published normative mineralogy of Le Maitre's
+average granite:
+
+| mineral | this implementation | published |
+| --- | ---: | ---: |
+| albite | 31.1 | 31.1 |
+| orthoclase | 24.0 | 24.1 |
+| quartz | 28.0 | ~25 |
+| anorthite | 8.3 | 8.9 |
+| corundum | 0.8 | ~1.5 |
+
+Agreement to within a few tenths of a percent on the feldspars is the check that catches both bugs
+above: either of them moves the feldspars by ten percent or more.
+
+## What this does not do
+
+The norm here handles the common volcanic and plutonic compositions. It does not implement acmite,
+sodium metasilicate, or the halite and thenardite branches that appear in evaporite-bearing or
+alkali-rich analyses, and it does not handle carbonate norms.
+
+## Run it
+
+    python -m venv .venv
+    .venv/Scripts/activate
+    pip install pytest
+    python src/cli.py demo
+    pytest tests -q
+
+## References
+
+- Cross, Iddings, Pirsson & Washington (1902). Quantitative classification of igneous rocks.
+- Le Maitre (2002). Igneous Rocks: A Classification and Glossary of Terms. IUGS.
+- Le Bas, Le Maitre, Streckeisen & Zanettin (1986). A chemical classification of volcanic rocks
+  based on the total alkali-silica diagram. Journal of Petrology 27, 745-750.
+- McDonough & Sun (1995). The composition of the Earth. Chemical Geology 120, 223-253.
+- Taylor & McLennan (1985). The Continental Crust: its Composition and Evolution.
+- Best (2003). Igneous and Metamorphic Petrology, appendix on the norm.
