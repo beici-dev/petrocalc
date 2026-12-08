@@ -4,6 +4,7 @@ The standard petrological calculations, implemented once and checked against the
 
 ![tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985367.svg)](https://doi.org/10.5281/zenodo.24985367)
 
 ## Why
 
@@ -76,6 +77,11 @@ alkali-rich analyses, and it does not handle carbonate norms.
     pip install pytest
     python src/cli.py demo
     pytest tests -q
+
+## Cite it
+
+    beici-dev (2026). petrocalc: standard petrological calculations, validated.
+    Zenodo. https://doi.org/10.5281/zenodo.24985367
 
 ## References
 
