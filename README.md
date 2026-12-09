@@ -2,6 +2,7 @@
 
 The standard petrological calculations, implemented once and checked against the literature.
 
+[![site](https://img.shields.io/badge/all%20five%20tools-one%20page-0a6b7c)](https://beici-dev.github.io/beici-dev/)
 [![ci](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/petrocalc/blob/main/cipw-in-thirty-seconds.ipynb)
