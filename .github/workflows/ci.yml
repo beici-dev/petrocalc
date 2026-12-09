@@ -39,3 +39,17 @@ jobs:
           assert abs(sum(n.minerals.values()) - 100) < 1e-6
           print("granite norm reproduces:", round(n["albite"], 2), round(n["orthoclase"], 2))
           PY
+
+      - name: The notebook still runs
+        run: |
+          pip install nbclient nbformat ipykernel
+          python - <<'PY'
+          import nbformat
+          from nbclient import NotebookClient
+          nb = nbformat.read("cipw-in-thirty-seconds.ipynb", as_version=4)
+          for cell in nb.cells:
+              if cell.cell_type == "code" and "pip install" in cell.source:
+                  cell.source = "# installed for this run\n"
+          NotebookClient(nb, timeout=900, kernel_name="python3").execute()
+          print("notebook executed clean")
+          PY
