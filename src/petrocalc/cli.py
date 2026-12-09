@@ -1,13 +1,17 @@
 """Command line entry point.
 
-    petrocalc norm analysis.json
-    petrocalc classify analysis.json
-    petrocalc demo
+    petrocalc norm analyses.csv          every row of a table
+    petrocalc norm analysis.json         one analysis
+    petrocalc classify analyses.csv      IUGS name, A/CNK, Mg#, anomalies
+    petrocalc demo                       the worked examples from the README
+
+A CSV is what a laboratory returns, so a CSV is what this accepts. The first column is taken as the
+sample name when it is called sample, name, id or sample_id; otherwise rows are numbered.
 """
 import argparse
+import csv
 import json
 import pathlib
-import sys
 
 from . import cipw, classify
 
@@ -19,6 +23,35 @@ DEMO = {
                        "MnO": 0.20, "MgO": 6.73, "CaO": 9.47, "Na2O": 2.91, "K2O": 1.10,
                        "P2O5": 0.35},
 }
+NAME_COLUMNS = ("sample", "name", "id", "sample_id", "Sample", "Name")
+
+
+def _numeric(text):
+    try:
+        float(text)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def read_analyses(path):
+    """One analysis or a whole table, as a dict of name to oxide weight percent."""
+    p = pathlib.Path(path)
+    if p.suffix.lower() == ".json":
+        return {p.stem: json.loads(p.read_text(encoding="utf-8"))}
+
+    with p.open(newline="", encoding="utf-8-sig") as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows:
+        raise SystemExit(f"{path} has no rows")
+
+    label = next((c for c in rows[0] if c in NAME_COLUMNS), None)
+    out = {}
+    for i, row in enumerate(rows):
+        key = row[label] if label else f"{p.stem}[{i + 1}]"
+        out[key] = {k: float(v) for k, v in row.items()
+                    if k and k != label and v not in (None, "") and _numeric(v)}
+    return out
 
 
 def show_norm(name, analysis):
@@ -28,6 +61,16 @@ def show_norm(name, analysis):
         if value >= 0.05:
             print(f"  {mineral:<14}{value:>7.2f}")
     print(f"  {'total':<14}{sum(n.minerals.values()):>7.2f}\n")
+
+
+def show_table(norms):
+    """Many analyses, one table. This is what a batch of samples wants."""
+    minerals = sorted({m for n in norms.values() for m in n.minerals})
+    width = max(len(k) for k in norms)
+    print(" " * (width + 2) + "".join(f"{m[:8]:>9}" for m in minerals))
+    for name, n in norms.items():
+        print(f"{name:<{width}}  " + "".join(f"{n[m]:>9.2f}" for m in minerals))
+    print()
 
 
 def show_class(name, analysis):
@@ -45,11 +88,12 @@ def show_class(name, analysis):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="petrocalc", description=__doc__)
+    ap = argparse.ArgumentParser(prog="petrocalc", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("norm", "classify"):
         s = sub.add_parser(name)
-        s.add_argument("file")
+        s.add_argument("file", help="CSV or JSON of oxide weight percent")
     sub.add_parser("demo")
     args = ap.parse_args(argv)
 
@@ -59,11 +103,15 @@ def main(argv=None):
             show_class(name, a)
         return 0
 
-    analysis = json.loads(pathlib.Path(args.file).read_text(encoding="utf-8"))
+    analyses = read_analyses(args.file)
     if args.cmd == "norm":
-        show_norm(pathlib.Path(args.file).stem, analysis)
+        if len(analyses) == 1:
+            show_norm(next(iter(analyses)), next(iter(analyses.values())))
+        else:
+            show_table({k: cipw.cipw(v) for k, v in analyses.items()})
     else:
-        show_class(pathlib.Path(args.file).stem, analysis)
+        for name, analysis in analyses.items():
+            show_class(name, analysis)
     return 0
 
 

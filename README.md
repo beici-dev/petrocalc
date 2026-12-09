@@ -4,6 +4,7 @@ The standard petrological calculations, implemented once and checked against the
 
 [![ci](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/petrocalc/blob/main/cipw-in-thirty-seconds.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985366.svg)](https://doi.org/10.5281/zenodo.24985366)
 
 ## Why
@@ -27,6 +28,11 @@ halves every feldspar and inflates quartz again.
 This implementation avoids both by computing each mineral's mass from the oxides it consumes.
 Summing the consumed oxide moles times their molecular weights makes mass conservation automatic,
 and a test asserts that the normative minerals weigh what the oxides weighed.
+
+## Try it without installing anything
+
+Open the notebook in Colab, paste your own analysis, and read the norm. It needs no installation
+beyond one pip cell.
 
 ## What it does
 
