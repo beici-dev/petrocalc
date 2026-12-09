@@ -2,7 +2,7 @@
 
 The standard petrological calculations, implemented once and checked against the literature.
 
-![tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
+[![ci](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985367.svg)](https://doi.org/10.5281/zenodo.24985367)
 
