@@ -92,6 +92,14 @@ This release specifically:
 If you need the exact artefact you used, cite the version DOI. If you want to point at the project,
 cite the concept DOI.
 
+## Related
+
+- [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) - preprint, [doi:10.5281/zenodo.25000643](https://doi.org/10.5281/zenodo.25000643). Three inflations in spatial machine learning, measured on three public spatial tasks.
+- [sedchem](https://github.com/beici-dev/sedchem) - [doi:10.5281/zenodo.24984737](https://doi.org/10.5281/zenodo.24984737). A harmonised compilation of marine sediment geochemistry from PANGAEA.
+- [grainstat](https://github.com/beici-dev/grainstat) - [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394). Grain size statistics for siliciclastic sediment.
+
+All of them are by the same author and share one idea: a number is only worth reporting if someone can check it.
+
 ## References
 
 - Cross, Iddings, Pirsson & Washington (1902). Quantitative classification of igneous rocks.
