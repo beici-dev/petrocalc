@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import math
 
-from cipw import OXIDE_MW
+from .cipw import OXIDE_MW
 
 # --------------------------------------------------------------------------------------------
 # IUGS total-alkali-silica classification for volcanic rocks (Le Bas et al. 1986; Le Maitre 2002).
@@ -68,7 +68,7 @@ def magnesium_number(analysis: dict[str, float]) -> float:
 
 def differentiation_index(analysis: dict[str, float]) -> float:
     """Thornton-Tuttle DI: normative quartz + orthoclase + albite + nepheline + leucite."""
-    from cipw import cipw
+    from .cipw import cipw
     n = cipw(analysis)
     return sum(n[k] for k in ("quartz", "orthoclase", "albite", "nepheline", "leucite"))
 

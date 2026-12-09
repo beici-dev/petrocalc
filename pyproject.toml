@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petrocalc"
+version = "0.1.0"
+description = "Standard petrological calculations: CIPW norm, IUGS classification, rare earth normalisation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["petrology", "geochemistry", "cipw", "normative-mineralogy", "igneous"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://github.com/beici-dev/petrocalc"
+Repository = "https://github.com/beici-dev/petrocalc"
+DOI = "https://doi.org/10.5281/zenodo.24985366"
+
+[tool.setuptools]
+packages = ["petrocalc"]
+package-dir = {"" = "src"}
+
+[project.scripts]
+petrocalc = "petrocalc.cli:main"

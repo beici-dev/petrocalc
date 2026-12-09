@@ -12,7 +12,7 @@ Every petrologist re-implements the CIPW norm, and almost every implementation h
 bugs. Getting it right is not hard once you know what the two bugs are, and this repository exists
 to save the next person the afternoon.
 
-    python src/cli.py demo
+    petrocalc demo
 
 ## The two bugs
 
@@ -75,7 +75,7 @@ alkali-rich analyses, and it does not handle carbonate norms.
     python -m venv .venv
     .venv/Scripts/activate
     pip install pytest
-    python src/cli.py demo
+    petrocalc demo
     pytest tests -q
 
 ## Cite it

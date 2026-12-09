@@ -19,9 +19,23 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install
+      - name: Install as a package
         run: |
           python -m pip install --upgrade pip
-          pip install pytest
+          pip install -e ".[test]"
       - name: Test
         run: python -m pytest tests -q
+      - name: The console script works
+        run: petrocalc demo
+      - name: The published numbers are reproducible
+        run: |
+          python - <<'PY'
+          import petrocalc
+          g = {"SiO2": 71.30, "TiO2": 0.31, "Al2O3": 14.32, "Fe2O3": 1.21, "FeO": 1.64,
+               "MnO": 0.05, "MgO": 0.71, "CaO": 1.84, "Na2O": 3.68, "K2O": 4.07, "P2O5": 0.12}
+          n = petrocalc.cipw.cipw(g)
+          assert abs(n["albite"] - 31.05) < 0.1, n["albite"]
+          assert abs(n["orthoclase"] - 23.98) < 0.1, n["orthoclase"]
+          assert abs(sum(n.minerals.values()) - 100) < 1e-6
+          print("granite norm reproduces:", round(n["albite"], 2), round(n["orthoclase"], 2))
+          PY

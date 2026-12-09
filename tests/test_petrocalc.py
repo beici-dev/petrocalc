@@ -10,8 +10,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
-import cipw
-import classify
+from petrocalc import cipw, classify
 
 AVERAGE_GRANITE = {
     "SiO2": 71.30, "TiO2": 0.31, "Al2O3": 14.32, "Fe2O3": 1.21, "FeO": 1.64,

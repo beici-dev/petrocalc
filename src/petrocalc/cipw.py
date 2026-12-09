@@ -44,6 +44,17 @@ class Norm:
         return "Norm(" + ", ".join(parts) + ")"
 
 
+def oxides(analysis: dict[str, float]) -> dict[str, float]:
+    """Weight percent oxide to moles of oxide.
+
+    Exposed because the conversion is where most implementations of the norm go wrong: the mole
+    counts used below are per oxide, not per cation, and orthoclase consumes six moles of SiO2 for
+    each mole of K2O.
+    """
+    return {k: v / OXIDE_MW[k] for k, v in analysis.items()
+            if k in OXIDE_MW and v is not None and v > 0}
+
+
 def _mass(consumed: dict[str, float]) -> float:
     """Mass in grams of a set of oxide moles."""
     return sum(OXIDE_MW[o] * n for o, n in consumed.items())
@@ -58,8 +69,7 @@ def cipw(analysis: dict[str, float]) -> Norm:
     Returns:
         Norm whose ``minerals`` are weight percentages summing to 100.
     """
-    n = {k: v / OXIDE_MW[k] for k, v in analysis.items()
-         if k in OXIDE_MW and v is not None and v > 0}
+    n = oxides(analysis)
 
     si = n.get("SiO2", 0.0)
     ti = n.get("TiO2", 0.0)
