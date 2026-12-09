@@ -3,9 +3,16 @@ message: "If you use this software, please cite the archived release."
 title: "petrocalc: standard petrological calculations, validated"
 authors:
   - name: "beici-dev"
-version: "0.1.0"
+version: "1.0.0"
 date-released: "2026-12-09"
 doi: "10.5281/zenodo.24985367"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24985367"
+    description: "This release"
+  - type: doi
+    value: "10.5281/zenodo.24985366"
+    description: "Concept DOI, always resolves to the latest version"
 url: "https://github.com/beici-dev/petrocalc"
 license: MIT
 type: software

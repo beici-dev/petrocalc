@@ -4,7 +4,7 @@ The standard petrological calculations, implemented once and checked against the
 
 [![ci](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/petrocalc/actions/workflows/ci.yml)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985367.svg)](https://doi.org/10.5281/zenodo.24985367)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985366.svg)](https://doi.org/10.5281/zenodo.24985366)
 
 ## Why
 
@@ -80,8 +80,17 @@ alkali-rich analyses, and it does not handle carbonate norms.
 
 ## Cite it
 
+The concept DOI always resolves to the most recent version:
+
     beici-dev (2026). petrocalc: standard petrological calculations, validated.
-    Zenodo. https://doi.org/10.5281/zenodo.24985367
+    Zenodo. https://doi.org/10.5281/zenodo.24985366
+
+This release specifically:
+
+    https://doi.org/10.5281/zenodo.24985367
+
+If you need the exact artefact you used, cite the version DOI. If you want to point at the project,
+cite the concept DOI.
 
 ## References
 
