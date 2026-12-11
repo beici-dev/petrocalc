@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """CIPW norm: the classical normative mineralogy calculation.
 
 Given a whole-rock major element analysis in weight percent oxides, the norm partitions the

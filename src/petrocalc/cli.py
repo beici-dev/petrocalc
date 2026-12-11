@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Command line entry point.
 
     petrocalc norm analyses.csv          every row of a table

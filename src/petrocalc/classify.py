@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """The rest of the standard petrological calculations.
 
 CIPW gives normative mineralogy. This module adds what a petrologist reaches for next: the IUGS

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Validation tests.
 
 The norm test compares against published normative mineralogy for Le Maitre's average granite,
