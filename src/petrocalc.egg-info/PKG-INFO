@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: petrocalc
-Version: 0.1.0
+Version: 0.1.1
 Summary: Standard petrological calculations: CIPW norm, IUGS classification, rare earth normalisation
 License: MIT
 Project-URL: Homepage, https://github.com/beici-dev/petrocalc
