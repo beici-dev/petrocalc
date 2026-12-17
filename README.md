@@ -8,6 +8,10 @@ The standard petrological calculations, implemented once and checked against the
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/petrocalc/blob/main/cipw-in-thirty-seconds.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24985366.svg)](https://doi.org/10.5281/zenodo.24985366)
 
+![Figure 1. CIPW norm and validation of petrocalc.](docs/overview.png)
+
+*Figure 1. CIPW normative mineralogy of the Le Maitre average granite computed by petrocalc (left) and compared with the published norm tabulated below (right). The feldspar agreement is the diagnostic for the two classic implementation bugs described next.*
+
 ## Why
 
 Every petrologist re-implements the CIPW norm, and almost every implementation has the same two
