@@ -69,7 +69,8 @@ beyond one pip cell.
     print(classify(granite))
 
 - **CIPW norm** - normative mineralogy from major element oxides, in oxide moles, with apatite,
-  ilmenite, feldspars, pyroxenes, magnetite, olivine and quartz in the conventional order
+  ilmenite, feldspars, pyroxenes, magnetite and quartz in the conventional order (the strong
+  undersaturation conversion to normative olivine/foids is not yet implemented; see below)
 - **IUGS TAS classification** - volcanic rock name from silica and total alkalis
 - **A/CNK** - aluminium saturation index, the metaluminous to peraluminous distinction
 - **Mg#** - magnesium number with total iron as Fe2+
@@ -97,7 +98,12 @@ above: either of them moves the feldspars by ten percent or more.
 
 The norm here handles the common volcanic and plutonic compositions. It does not implement acmite,
 sodium metasilicate, or the halite and thenardite branches that appear in evaporite-bearing or
-alkali-rich analyses, and it does not handle carbonate norms.
+alkali-rich analyses, and it does not handle carbonate norms. It also does not yet implement the
+full silica-undersaturation conversion (hypersthene to olivine, feldspar to nepheline/leucite):
+because every allocation is bounded by the silica available, that branch cannot trigger, so for
+strongly undersaturated compositions some oxides remain unallocated. Those leftovers are now
+reported in `Norm.residual["leftover_oxide_moles"]` and warned about by the CLI instead of being
+silently normalised away; the mineral percentages themselves are unchanged by this diagnostic.
 
 ## Run it
 
