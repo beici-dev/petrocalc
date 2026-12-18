@@ -156,7 +156,13 @@ def cipw(analysis: dict[str, float]) -> Norm:
     # 10. Silica saturation decides the remainder.
     if si >= 0:
         # Silica saturated. Step 9 has already taken magnesium and iron into pyroxene, so what is
-        # left over is quartz; olivine belongs to the undersaturated branch only.
+        # left over is quartz.
+        #
+        # Note: because every allocation above is bounded by the silica still available, `si` is
+        # never negative here, so the `else` branch below is effectively unreachable and normative
+        # olivine is never produced. For strongly undersaturated compositions the leftover CaO,
+        # MgO and FeO are therefore not allocated; the `leftover_oxide_moles` residual field
+        # reports them rather than hiding them behind the 100% normalisation below.
         if si > 1e-12:
             add("quartz", {"SiO2": si})
     else:
@@ -171,5 +177,11 @@ def cipw(analysis: dict[str, float]) -> Norm:
 
     total = sum(grams.values())
     pct = {k_: v * 100.0 / total for k_, v in grams.items()} if total > 0 else {}
+    # Oxides that were not turned into any normative mineral. Non-empty entries mean the
+    # composition was not fully allocated (see the silica-saturation note above). Percentages
+    # are still normalised to 100 for comparability with published norms, but the leftover
+    # field makes the incompleteness visible instead of hiding it.
+    leftover = {"CaO": ca, "MgO": mg, "FeO": fe, "Na2O": na, "K2O": k, "Al2O3": al}
     return Norm(minerals=pct, grams=grams,
-                residual={"si_moles": si, "al_moles": al, "total_grams": total})
+                residual={"si_moles": si, "al_moles": al, "total_grams": total,
+                          "leftover_oxide_moles": {k: v for k, v in leftover.items() if v > 1e-12}})
