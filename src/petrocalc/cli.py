@@ -56,13 +56,25 @@ def read_analyses(path):
     return out
 
 
+def _leftover_text(n) -> str:
+    leftover = n.residual.get("leftover_oxide_moles", {})
+    if not leftover:
+        return ""
+    parts = ", ".join(f"{oxide} {moles:.4f} mol" for oxide, moles in sorted(leftover.items()))
+    return f"  warning: unallocated oxides ({parts}); norm is incomplete for this composition\n"
+
+
 def show_norm(name, analysis):
     n = cipw.cipw(analysis)
     print(f"=== {name} ===")
     for mineral, value in sorted(n.minerals.items(), key=lambda kv: -kv[1]):
         if value >= 0.05:
             print(f"  {mineral:<14}{value:>7.2f}")
-    print(f"  {'total':<14}{sum(n.minerals.values()):>7.2f}\n")
+    print(f"  {'total':<14}{sum(n.minerals.values()):>7.2f}")
+    warning = _leftover_text(n)
+    if warning:
+        print(warning, end="")
+    print()
 
 
 def show_table(norms):
@@ -72,6 +84,11 @@ def show_table(norms):
     print(" " * (width + 2) + "".join(f"{m[:8]:>9}" for m in minerals))
     for name, n in norms.items():
         print(f"{name:<{width}}  " + "".join(f"{n[m]:>9.2f}" for m in minerals))
+    for name, n in norms.items():
+        warning = _leftover_text(n)
+        if warning:
+            print(f"  {name}:", end="")
+            print(warning, end="")
     print()
 
 
